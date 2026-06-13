@@ -18,11 +18,11 @@ A Django REST API that calculates the optimal (most cost-effective) fuel stops a
 ### 1. Clone & create virtual environment
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Muhammad-Rizwan-06/fuel-route-planner.git
 cd fuel-route-api
 python -m venv venv
 venv\Scripts\activate        # Windows
-# source venv/bin/activate   # Mac/Linux
+source venv/bin/activate   # Mac/Linux
 ```
 
 ### 2. Install dependencies
@@ -57,7 +57,7 @@ python manage.py runserver
 
 ## API Reference
 
-### `POST /api/route/`
+### `POST /api/route`
 
 Returns an optimal fuel stop plan for a route between two US locations.
 
@@ -79,57 +79,80 @@ Returns an optimal fuel stop plan for a route between two US locations.
 
 ```json
 {
-  "route": {
-    "start": "New York, NY",
-    "finish": "Los Angeles, CA",
-    "total_distance_miles": 2797.3,
-    "start_coords": [40.68295, -73.9708],
-    "finish_coords": [34.05513, -118.25703],
-    "map_url": "https://www.google.com/maps/dir/New+York,+NY/York,+PA/Marion,+IL/Waco,+NE/Longmont,+CO/Riverton,+UT/Los+Angeles,+CA"
-  },
-  "fuel_stops": [
-    {
-      "name": "SHEETZ #683",
-      "city": "York",
-      "state": "PA",
-      "address": "I-83 EXIT 28",
-      "price_per_gallon": 3.259
+    "route": {
+        "start": "New York, NY",
+        "finish": "Los Angeles, CA",
+        "total_distance_miles": 2797.3,
+        "total_stops_needed": 5,
+        "start_coords": [
+            40.68295,
+            -73.9708
+        ],
+        "finish_coords": [
+            34.05513,
+            -118.25703
+        ],
+        "map_url": "https://www.google.com/maps/dir/New+York,+NY/Youngstown,+OH/Utica,+IL/Waco,+NE/Palisade,+CO/Fillmore,+UT/Los+Angeles,+CA"
     },
-    {
-      "name": "HUCKS FOOD & FUEL #379",
-      "city": "Marion",
-      "state": "IL",
-      "address": "I-57, EXIT 53",
-      "price_per_gallon": 2.929
-    },
-    {
-      "name": "AKAL TRAVEL CENTER",
-      "city": "Waco",
-      "state": "NE",
-      "address": "I-80 EX 360",
-      "price_per_gallon": 2.799
-    },
-    {
-      "name": "CIRCLE K #2709846",
-      "city": "Longmont",
-      "state": "CO",
-      "address": "I-25, EXIT 240",
-      "price_per_gallon": 3.057
-    },
-    {
-      "name": "MAVERIK COUNTRY STORE #573",
-      "city": "Riverton",
-      "state": "UT",
-      "address": "SR-68 & SR-154",
-      "price_per_gallon": 3.136
+    "fuel_stops": [
+        {
+            "name": "SHEETZ #639",
+            "city": "Youngstown",
+            "state": "OH",
+            "address": "I-80 Exit 223",
+            "price_per_gallon": 3.059,
+            "lat": 41.0986,
+            "lon": -80.6474,
+            "distance_from_route_miles": 3.8
+        },
+        {
+            "name": "CASEYS #3686",
+            "city": "Utica",
+            "state": "IL",
+            "address": "I-80 EXIT 81",
+            "price_per_gallon": 2.969,
+            "lat": 41.363033,
+            "lon": -89.000795,
+            "distance_from_route_miles": 0.7
+        },
+        {
+            "name": "AKAL TRAVEL CENTER",
+            "city": "Waco",
+            "state": "NE",
+            "address": "I-80 EX 360",
+            "price_per_gallon": 2.799,
+            "lat": 40.919826,
+            "lon": -97.453352,
+            "distance_from_route_miles": 6.8
+        },
+        {
+            "name": "PWI #535",
+            "city": "Palisade",
+            "state": "CO",
+            "address": "I-70, EXIT 47",
+            "price_per_gallon": 3.379,
+            "lat": 39.103178,
+            "lon": -108.367977,
+            "distance_from_route_miles": 1.1
+        },
+        {
+            "name": "Golden Gate Fillmore",
+            "city": "Fillmore",
+            "state": "UT",
+            "address": "SR 99",
+            "price_per_gallon": 3.297,
+            "lat": 38.980539,
+            "lon": -112.331321,
+            "distance_from_route_miles": 18.7
+        }
+    ],
+    "summary": {
+        "total_stops_needed": 5,
+        "total_gallons_needed": 279.73,
+        "total_fuel_cost_usd": 867.33,
+        "vehicle_mpg": 10,
+        "tank_range_miles": 500
     }
-  ],
-  "summary": {
-    "total_gallons_needed": 279.73,
-    "total_fuel_cost_usd": 849.26,
-    "vehicle_mpg": 10,
-    "tank_range_miles": 500
-  }
 }
 ```
 

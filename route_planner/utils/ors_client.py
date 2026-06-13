@@ -59,7 +59,7 @@ def get_route(start_place: str, finish_place: str) -> dict:
         "total_distance_miles": round(total_miles, 2),
         "start_coords": [start_lat, start_lon],
         "finish_coords": [finish_lat, finish_lon],
-        "waypoints": waypoints,  # [(lat, lon), ...]
+        "waypoints": waypoints,
         "full_geometry": coords,
     }
 

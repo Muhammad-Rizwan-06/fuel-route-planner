@@ -38,6 +38,7 @@ class RoutePlannerView(APIView):
         fuel_data = find_optimal_stops(
             waypoints=route_data["waypoints"],
             total_distance_miles=route_data["total_distance_miles"],
+            full_geometry=route_data["full_geometry"],   # ← add this
         )
        
 
@@ -46,12 +47,14 @@ class RoutePlannerView(APIView):
                 "start": start,
                 "finish": finish,
                 "total_distance_miles": route_data["total_distance_miles"],
+                "total_stops_needed": len(fuel_data["stops"]),
                 "start_coords": route_data["start_coords"],
                 "finish_coords": route_data["finish_coords"],
-                "map_url": build_maps_url(start, finish, fuel_data["stops"]),  # ← add this
+                "map_url": build_maps_url(start, finish, fuel_data["stops"]), 
             },
             "fuel_stops": fuel_data["stops"],
             "summary": {
+                "total_stops_needed": len(fuel_data["stops"]),
                 "total_gallons_needed": fuel_data.get("total_gallons"),
                 "total_fuel_cost_usd": fuel_data["total_fuel_cost"],
                 "vehicle_mpg": 10,
